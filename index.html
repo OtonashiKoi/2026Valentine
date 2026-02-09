@@ -21,27 +21,6 @@
 </head>
 
 <body style="margin: 0px;background-color: #000;color:#FFF">
-    <video id="opVideo" playsinline webkit-playsinline muted autoplay preload="auto" poster="asset/video/OP_poster.png" style="width:100%;height:auto;display:block;">
-        <source src="asset/video/OP_web.mp4" type="video/mp4">
-    </video>
-
-    <script>
-        (function(){
-            var v = document.getElementById('opVideo');
-            function tryPlay(){ if(!v) return; v.play().catch(function(){}); }
-            tryPlay();
-            function onUserGesture(){
-                if(!v) return;
-                v.muted = false;
-                v.play().catch(function(){});
-                window.removeEventListener('touchstart', onUserGesture);
-                window.removeEventListener('click', onUserGesture);
-            }
-            window.addEventListener('touchstart', onUserGesture, {passive:true});
-            window.addEventListener('click', onUserGesture);
-        })();
-    </script>
-
 </body>
 
 </html>
